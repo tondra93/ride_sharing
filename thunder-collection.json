@@ -1,0 +1,405 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Ride Sharing API",
+  "dateExported": "2025-10-26",
+  "version": "1.1",
+  "folders": [
+    {
+      "id": "auth-folder",
+      "name": "Authentication",
+      "containerId": "",
+      "created": "2025-10-26T00:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "id": "rides-folder",
+      "name": "Rides (Rider)",
+      "containerId": "",
+      "created": "2025-10-26T00:00:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "id": "driver-folder",
+      "name": "Driver Operations",
+      "containerId": "",
+      "created": "2025-10-26T00:00:00.000Z",
+      "sortNum": 30000
+    }
+  ],
+  "requests": [
+    {
+      "id": "1",
+      "name": "Health Check",
+      "url": "http://localhost:8080/health",
+      "method": "GET",
+      "sortNum": 5000,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "id": "2",
+      "name": "Register Rider",
+      "url": "http://localhost:8080/api/auth/register",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"01712345678\",\n  \"role\": \"rider\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "3",
+      "name": "Register Driver",
+      "url": "http://localhost:8080/api/auth/register",
+      "method": "POST",
+      "sortNum": 10500,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Jane Driver\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"01798765432\",\n  \"role\": \"driver\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "4",
+      "name": "Login Rider",
+      "url": "http://localhost:8080/api/auth/login",
+      "method": "POST",
+      "sortNum": 11000,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "5",
+      "name": "Login Driver",
+      "url": "http://localhost:8080/api/auth/login",
+      "method": "POST",
+      "sortNum": 11500,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "6",
+      "name": "Get Profile",
+      "url": "http://localhost:8080/api/auth/profile",
+      "method": "GET",
+      "sortNum": 12000,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "7",
+      "name": "Update Profile",
+      "url": "http://localhost:8080/api/auth/profile",
+      "method": "PUT",
+      "sortNum": 12500,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"John Doe Updated\",\n  \"phone\": \"01712345679\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "8",
+      "name": "Create Ride Request",
+      "url": "http://localhost:8080/api/rides",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_RIDER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"pickup_location\": \"Mirpur 10, Dhaka\",\n  \"pickup_lat\": 23.8103,\n  \"pickup_lng\": 90.4125,\n  \"dropoff_location\": \"Dhanmondi 27, Dhaka\",\n  \"dropoff_lat\": 23.7465,\n  \"dropoff_lng\": 90.3763\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "rides-folder"
+    },
+    {
+      "id": "9",
+      "name": "Get All Rides",
+      "url": "http://localhost:8080/api/rides",
+      "method": "GET",
+      "sortNum": 20500,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_RIDER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "containerId": "rides-folder"
+    },
+    {
+      "id": "10",
+      "name": "Get Ride by ID",
+      "url": "http://localhost:8080/api/rides/1",
+      "method": "GET",
+      "sortNum": 21000,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_RIDER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "containerId": "rides-folder"
+    },
+    {
+      "id": "11",
+      "name": "Cancel Ride",
+      "url": "http://localhost:8080/api/rides/1",
+      "method": "DELETE",
+      "sortNum": 21500,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_RIDER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"reason\": \"Changed my mind\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "rides-folder"
+    },
+    {
+      "id": "12",
+      "name": "Rate Ride",
+      "url": "http://localhost:8080/api/rides/1/rate",
+      "method": "POST",
+      "sortNum": 22000,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_RIDER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"rating\": 5\n}",
+        "form": []
+      },
+      "tests": [],
+      "containerId": "rides-folder"
+    },
+    {
+      "id": "13",
+      "name": "Get Available Rides",
+      "url": "http://localhost:8080/api/driver/available-rides",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_DRIVER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "containerId": "driver-folder"
+    },
+    {
+      "id": "14",
+      "name": "Toggle Driver Availability",
+      "url": "http://localhost:8080/api/driver/toggle-availability",
+      "method": "POST",
+      "sortNum": 30500,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_DRIVER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "containerId": "driver-folder"
+    },
+    {
+      "id": "15",
+      "name": "Accept Ride",
+      "url": "http://localhost:8080/api/driver/rides/1/accept",
+      "method": "POST",
+      "sortNum": 31000,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_DRIVER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "containerId": "driver-folder"
+    },
+    {
+      "id": "16",
+      "name": "Start Ride",
+      "url": "http://localhost:8080/api/driver/rides/1/start",
+      "method": "POST",
+      "sortNum": 31500,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_DRIVER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "containerId": "driver-folder"
+    },
+    {
+      "id": "17",
+      "name": "Complete Ride",
+      "url": "http://localhost:8080/api/driver/rides/1/complete",
+      "method": "POST",
+      "sortNum": 32000,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_DRIVER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "containerId": "driver-folder"
+    },
+    {
+      "id": "18",
+      "name": "Get Driver Stats",
+      "url": "http://localhost:8080/api/driver/stats",
+      "method": "GET",
+      "sortNum": 32500,
+      "created": "2025-10-26T00:00:00.000Z",
+      "modified": "2025-10-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_DRIVER_TOKEN_HERE"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "containerId": "driver-folder"
+    }
+  ]
+}
